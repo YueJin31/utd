@@ -1,0 +1,288 @@
+.tabs {
+  display: flex;
+  gap: rem(80);
+  align-items: center;
+
+  @include media-mx(1023) {
+    flex-direction: column;
+    gap: rem(24);
+  }
+
+  &__header {
+    display: flex;
+    flex-direction: column;
+    gap: rem(16);
+    margin-bottom: rem(64);
+
+    @include media-mx(1023) {
+      margin-bottom: rem(24);
+    }
+
+    &-subtitle {
+      color: var(--gray);
+    }
+  }
+
+  &__nav {
+    width: 100%;
+    flex-shrink: 0;
+    align-self: center;
+
+    @include media-mn(1023) {
+      max-width: rem(450);
+    }
+
+    @include media-mn(1280) {
+      max-width: rem(688);
+    }
+  }
+
+  &__items {
+    display: flex;
+    flex-direction: column;
+  }
+
+  &__item {
+    border-bottom: rem(1) solid var(--light-gray);
+
+    a {
+      padding: rem(24);
+      display: flex;
+      gap: rem(16);
+      color: var(--medium-gray);
+      transition: color 0.3s ease;
+      align-items: center;
+      justify-content: space-between;
+
+      @include media-mx(1023) {
+        padding: rem(24) 0;
+      }
+
+      &:hover::after {
+        transform: translateX(#{rem(5)});
+        background: var(--black);
+      }
+
+      &::after {
+        content: "";
+        width: rem(24);
+        height: rem(24);
+        background: var(--medium-gray);
+        mask-image: url('data:image/svg+xml,<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M14.4297 5.93005L20.4997 12.0001L14.4297 18.0701" stroke="black" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M3.5 12H20.33" stroke="black" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/></svg>');
+        mask-size: contain;
+        mask-repeat: no-repeat;
+        transition: 0.3s ease;
+      }
+    }
+  }
+
+  &__item {
+    &.is-active,
+    &:hover {
+      border-color: var(--mine-shaft);
+
+      .tabs__item-link {
+        color: var(--black);
+
+        &::after {
+          background: var(--black);
+        }
+      }
+    }
+  }
+
+  &__content {
+    width: 100%;
+    position: relative;
+  }
+
+  &__panel {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+
+    &.is-active {
+      position: relative;
+      opacity: 1;
+      z-index: 10;
+      pointer-events: all;
+    }
+
+    &-inner {
+      width: 100%;
+      height: 100%;
+      height: rem(818);
+
+      @include media-mx(767) {
+        height: rem(343);
+      }
+    }
+
+    &-link {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      inset: 0;
+    }
+
+    &-tags,
+    &-actions {
+      display: flex;
+      flex-direction: column;
+      position: absolute;
+      top: rem(16);
+      z-index: 1;
+
+      @include media-mx(767) {
+        top: rem(8);
+      }
+    }
+
+    &-tags {
+      left: rem(16);
+      gap: rem(4);
+
+      @include media-mx(767) {
+        left: rem(8);
+      }
+    }
+
+    &-tag {
+      padding: rem(6) rem(16);
+      font-size: rem(14);
+      border-radius: rem(8);
+      border: rem(1) solid var(--light-gray);
+      background: var(--white);
+
+      &--sale {
+        background: var(--red);
+        border: none;
+        color: var(--white);
+      }
+    }
+
+    &-actions {
+      right: rem(16);
+      gap: rem(8);
+
+      @include media-mx(767) {
+        right: rem(8);
+        gap: rem(4);
+      }
+    }
+
+    &-action {
+      width: rem(48);
+      height: rem(48);
+      border-radius: rem(12);
+      border: rem(1) solid var(--light-gray);
+      background: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+
+      @include media-mx(767) {
+        width: rem(40);
+        height: rem(40);
+      }
+
+      &:hover::after {
+        transform: translate(-50%, -50%) scale(1.2);
+      }
+
+      &::after {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        content: "";
+        width: rem(24);
+        height: rem(24);
+        background-size: contain !important;
+        transition: transform 0.3s ease;
+
+        @include media-mx(767) {
+          width: rem(16);
+          height: rem(16);
+        }
+      }
+
+      &--bookmark {
+        @include media-mn(1023) {
+          display: none;
+        }
+
+        &::after {
+          background: url('data:image/svg+xml,<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12.6673 14L8.00065 10.6667L3.33398 14V3.33333C3.33398 2.97971 3.47446 2.64057 3.72451 2.39052C3.97456 2.14048 4.3137 2 4.66732 2H11.334C11.6876 2 12.0267 2.14048 12.2768 2.39052C12.5268 2.64057 12.6673 2.97971 12.6673 3.33333V14Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>') no-repeat;
+        }
+      }
+
+      &--wishlist {
+        @include media-mx(1023) {
+          display: none;
+        }
+
+        &::after {
+          background: url('data:image/svg+xml,<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M20.8382 4.60999C20.3274 4.099 19.721 3.69364 19.0535 3.41708C18.3861 3.14052 17.6707 2.99817 16.9482 2.99817C16.2257 2.99817 15.5103 3.14052 14.8428 3.41708C14.1754 3.69364 13.5689 4.099 13.0582 4.60999L11.9982 5.66999L10.9382 4.60999C9.90647 3.5783 8.5072 2.9987 7.04817 2.9987C5.58913 2.9987 4.18986 3.5783 3.15817 4.60999C2.12647 5.64169 1.54688 7.04096 1.54688 8.49999C1.54687 9.95903 2.12647 11.3583 3.15817 12.39L4.21817 13.45L11.9982 21.23L19.7782 13.45L20.8382 12.39C21.3492 11.8792 21.7545 11.2728 22.0311 10.6053C22.3076 9.93789 22.45 9.22248 22.45 8.49999C22.45 7.77751 22.3076 7.0621 22.0311 6.39464C21.7545 5.72718 21.3492 5.12075 20.8382 4.60999V4.60999Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>') no-repeat;
+        }
+      }
+
+      &--watch {
+        &::after {
+          background: url('data:image/svg+xml,<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M15.5819 12C15.5819 13.98 13.9819 15.58 12.0019 15.58C10.0219 15.58 8.42188 13.98 8.42188 12C8.42188 10.02 10.0219 8.42004 12.0019 8.42004C13.9819 8.42004 15.5819 10.02 15.5819 12Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M11.9998 20.27C15.5298 20.27 18.8198 18.19 21.1098 14.59C22.0098 13.18 22.0098 10.81 21.1098 9.39997C18.8198 5.79997 15.5298 3.71997 11.9998 3.71997C8.46984 3.71997 5.17984 5.79997 2.88984 9.39997C1.98984 10.81 1.98984 13.18 2.88984 14.59C5.17984 18.19 8.46984 20.27 11.9998 20.27Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>') no-repeat;
+        }
+      }
+    }
+
+    &-product-info {
+      position: absolute;
+      border-radius: rem(16);
+      bottom: rem(14);
+      background: var(--white);
+      padding: rem(24) rem(32);
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: rem(10);
+      justify-content: space-between;
+      width: calc(100% - #{rem(32)});
+      left: rem(16);
+
+      @include media-mx(767) {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: rem(12) rem(16);
+        gap: rem(8);
+        width: calc(100% - #{rem(16)});
+        left: rem(8);
+        bottom: rem(6);
+      }
+    }
+
+    &-price-info {
+      display: flex;
+      gap: rem(8);
+    }
+
+    &-price {
+      color: var(--red);
+
+      &--old {
+        text-decoration: line-through;
+        color: var(--medium-gray);
+      }
+    }
+
+    &-image {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: rem(16);
+    }
+  }
+}

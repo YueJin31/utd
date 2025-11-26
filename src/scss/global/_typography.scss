@@ -1,0 +1,32 @@
+h1 {
+  font-size: rem(52);
+
+  @include media-mn(1280) {
+    font-size: rem(72);
+  }
+}
+
+h2 {
+  font-size: rem(28);
+  letter-spacing: rem(1);
+
+  @include media-mn(1280) {
+    font-size: rem(38);
+    letter-spacing: rem(2);
+  }
+}
+
+h3 {
+  font-size: rem(22);
+
+  @include media-mn(1280) {
+    font-size: rem(28);
+  }
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 500;
+  line-height: 1.2;
+}

@@ -1,0 +1,56 @@
+.modal {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0 0 0 / 70%);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: scale(1.1);
+  z-index: 9999;
+  transition: visibility 0s linear 0.25s, opacity 0.25s 0s, transform 0.25s;
+
+  &__content {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: var(--white);
+    padding: rem(32) rem(40);
+    max-width: rem(450);
+    width: 100%;
+    border-radius: rem(16);
+
+    @include media-mx(767) {
+      max-width: 95%;
+    }
+  }
+
+  &__close-button {
+    position: absolute;
+    top: rem(16);
+    right: rem(16);
+    width: rem(40);
+    height: rem(40);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: rem(1) solid var(--light-gray);
+    border-radius: rem(16);
+  }
+
+  &__text {
+    text-align: center;
+    margin-top: rem(30);
+  }
+
+  &.show {
+    opacity: 1;
+    visibility: visible;
+    transform: scale(1);
+    transition: visibility 0s linear 0s, opacity 0.25s 0s, transform 0.25s;
+    pointer-events: all;
+  }
+}
